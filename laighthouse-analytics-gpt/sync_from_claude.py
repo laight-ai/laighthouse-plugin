@@ -50,6 +50,18 @@ def family(name):
     return "external" if "assets/external_context/range_report.py" in files else None
 
 
+# Claude판 SKILL.md가 평가를 쓰는 에이전트를 부르는 이름. GPT판에서는 ChatGPT로 바꾼다.
+AGENT_NAME = ("Claude의 평가", "ChatGPT의 평가")
+
+
+def name_agent(path):
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    if AGENT_NAME[0] in text:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text.replace(*AGENT_NAME))
+
+
 def add_note(path, note):
     with open(path, encoding="utf-8") as f:
         text = f.read()
@@ -75,6 +87,7 @@ def build_skill(name, out):
     note = NOTE.get(family(name))
     if note:
         add_note(os.path.join(dst, "SKILL.md"), note)
+    name_agent(os.path.join(dst, "SKILL.md"))
 
 
 def skill_names():

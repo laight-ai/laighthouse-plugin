@@ -26,7 +26,7 @@ Claude Code판 `plugins/laighthouse-analytics-prod`의 스킬을 ChatGPT(데스�
 | 매니페스트 | `.claude-plugin/plugin.json` | `.codex-plugin/plugin.json` + 스킬별 `agents/openai.yaml`(원본은 `agents-meta/`) |
 | MCP | `.mcp.json` (`"type": "http"`) | `.mcp.json` (`"type": "streamable-http"`) |
 | 훅 | `hooks/hooks.json` (`${CLAUDE_PLUGIN_ROOT}`, SessionStart(compact) 포함) | `hooks/hooks.json` (`${PLUGIN_ROOT}`, PostToolUse만 — 압축 뒤 도메인 규칙을 다시 넣지 않는다) |
-| SKILL.md | 원본 | 외부 요인 스킬만 첫 제목 아래 ChatGPT/Codex 환경 안내(훅이 없는 웹 Chat에서의 응답 저장 방법)를 덧붙인다 |
+| SKILL.md | 원본 | 외부 요인 스킬만 첫 제목 아래 ChatGPT/Codex 환경 안내(훅이 없는 웹 Chat에서의 응답 저장 방법)를 덧붙이고, 평가 주체 "Claude의 평가"를 "ChatGPT의 평가"로 바꾼다 |
 
 ## 구조
 
