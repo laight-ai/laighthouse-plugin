@@ -1,0 +1,19 @@
+interface:
+  display_name: "자사 매체 리포트"
+  short_description: "YouTube·TikTok 자사 매체 지표를 광고 집행과 나란히 보고 예산·타겟팅·소재 제안을 정리합니다."
+  brand_color: "#0B57D0"
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "get_owned_media_raw"
+      description: "자사 매체(YouTube·TikTok) 계정의 수집 원자료를 조회합니다."
+    - type: "mcp"
+      value: "get_ad_performance"
+      description: "브랜드 광고 성과 데이터(일별, source별)를 조회합니다."
+    - type: "mcp"
+      value: "get_brand_list"
+      description: "접근 가능한 브랜드 목록을 조회합니다(브랜드명이 거절됐을 때만)."
