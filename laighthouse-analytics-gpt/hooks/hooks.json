@@ -24,7 +24,7 @@
         ]
       },
       {
-        "matcher": ".*(get_ad_performance|get_external_context|get_media_mix_plan)$",
+        "matcher": ".*(get_ad_performance|get_external_context|list_promotions|get_media_mix_plan|get_media_mix_reward_curves)$",
         "hooks": [
           {
             "type": "command",
