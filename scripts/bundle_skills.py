@@ -43,6 +43,7 @@ BUNDLES = {
     "skill-catalog": (),
     "app-guide": (),
     "owned-media-metrics": (),
+    "mix-upload": (),
 }
 
 

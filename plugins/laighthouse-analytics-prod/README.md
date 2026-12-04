@@ -1,6 +1,6 @@
 # laighthouse-analytics
 
-라이트하우스 MCP 연동 데이터로 외부 요인 분석·예산 계획·오가닉 지표 목록·화면 사용 안내를 하는 Cowork 플러그인입니다.
+라이트하우스 MCP 연동 데이터로 외부 요인 분석·예산 계획·오가닉 지표 목록·믹스 업로드·화면 사용 안내를 하는 Cowork 플러그인입니다.
 성과 보고서 스킬(daily·mtd·monthly·creative-report)은 5.0.0에서 제거했습니다.
 
 ## 컴포넌트
@@ -17,6 +17,7 @@
 | 스킬 | media-mix-backtest-check | 예산안 백테스트 타당성 점검(HTML) — 과거 달 예산안을 그 시점 데이터로 다시 계산해 효율 추세 · 평소 월간 변동 폭 · 작년 흐름에 비춰 판정, 성과 검증 아님 |
 | 스킬 | app-guide | 라이트하우스 웹 화면(app.laight.ai) 사용법 — 메뉴 위치, 매체 연동·파일 업로드·목표 설정 등 순서 안내(데이터 조회 없음) |
 | 스킬 | owned-media-metrics | 매체(TikTok·YouTube·Instagram·Facebook)별 수집 중인 오가닉 지표 목록 — 묶음 · 수집 방식 · 값 표를 채팅에 보여 준다(데이터 조회 없음) |
+| 스킬 | mix-upload | 믹스 업로드 — 대행사 미디어 믹스 엑셀을 읽어 월 예산·목표를 채운다. `plan_monthly_target_import`로 승인 화면을 띄우고, 저장은 사용자가 화면에서 [이대로 저장]을 누를 때만 |
 | 스킬 | skill-catalog |  라이트하우스 스킬 목록(이름·명령어·설명·요청 예시)을 채팅에 표로 보여 준다(파일을 만들지 않는다) |
 | 훅 | ad_performance_domain | `get_ad_performance` 응답 뒤에 광고 성과 도메인 규칙(계약형 BRS, 광고집행/매출발생 상품 구분, 매체별 특이사항)을 세션당 한 번 넣는다 |
 
