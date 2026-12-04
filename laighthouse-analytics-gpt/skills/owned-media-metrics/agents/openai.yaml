@@ -1,0 +1,7 @@
+interface:
+  display_name: "오가닉 지표 목록"
+  short_description: "매체별로 수집 중인 오가닉 지표를 묶음·수집 방식·값 표로 보여 줍니다."
+  brand_color: "#3F8F73"
+
+policy:
+  allow_implicit_invocation: true
