@@ -30,6 +30,7 @@ laighthouse-plugin/
             ├── media-mix-backtest-check/   #  예산안 백테스트 타당성 점검(HTML)
             ├── app-guide/         #  라이트하우스 화면 사용법
             ├── owned-media-metrics/  #  매체별 오가닉 지표 목록(채팅 표)
+            ├── mix-upload/        #  믹스 업로드(월 예산·목표 변경안 → 승인 화면)
             └── skill-catalog/     #  스킬 목록
 ```
 
@@ -40,7 +41,7 @@ laighthouse-plugin/
 `scripts/bundle_skills.py`의 목록을 확인하고 `python3 scripts/bundle_skills.py`로 사본을 다시 만듭니다.
 사본이 어긋나면 `tests/test_skill_bundles.py`가 실패합니다.
 
-세 플러그인이 함께 쓰는 파일(외부 요인 킷과 스킬 4개, nextmonth-budget-planning, media-mix-backtest-check, app-guide, owned-media-metrics, 훅. owned-media-metrics는 analytics·agency만 가져옴)의 원본은
+세 플러그인이 함께 쓰는 파일(외부 요인 킷과 스킬 4개, nextmonth-budget-planning, media-mix-backtest-check, app-guide, owned-media-metrics, mix-upload, 훅. owned-media-metrics는 analytics·agency만 가져옴)의 원본은
 laighthouse-plugin-common 레포입니다. 어느 파일을 어느 태그로 가져오는지는 `common.json`에 적혀 있습니다. 공통 레포에서
 고치고 태그를 붙인 뒤 `common.json`의 `version`을 바꾸고 `python3 ../laighthouse-plugin-common/sync.py`로 가져온 뒤
 `python3 scripts/bundle_skills.py`를 실행합니다. 사본이 어긋나면 CI(`.github/workflows/common-check.yml`)가 실패합니다.
@@ -51,7 +52,7 @@ laighthouse-plugin-common 레포입니다. 어느 파일을 어느 태그로 가
 
 ### laighthouse-analytics-prod
 
-라이트하우스 MCP 연동 데이터로 외부 요인 분석·예산 계획·오가닉 지표 목록·화면 사용 안내를 하는 플러그인입니다.
+라이트하우스 MCP 연동 데이터로 외부 요인 분석·예산 계획·오가닉 지표 목록·믹스 업로드·화면 사용 안내를 하는 플러그인입니다.
 
 | 스킬 | 설명 |
 |------|------|
@@ -63,6 +64,7 @@ laighthouse-plugin-common 레포입니다. 어느 파일을 어느 태그로 가
 | `media-mix-backtest-check` | 예산안 백테스트 타당성 점검(HTML) — 과거 달 예산안을 그 시점 데이터로 다시 계산해 효율 추세 · 평소 월간 변동 폭 · 작년 흐름에 비춰 판정, 성과 검증 아님 |
 | `app-guide` | 라이트하우스 웹 화면(app.laight.ai) 사용법 — 메뉴 위치, 매체 연동·파일 업로드·목표 설정 등 순서 안내(데이터 조회 없음) — "라이트하우스 사용법", "메뉴 어디 있어" |
 | `owned-media-metrics` | 매체(TikTok·YouTube·Instagram·Facebook)별 수집 중인 오가닉 지표 목록 — 묶음 · 수집 방식 · 값 표를 채팅에 보여 준다(데이터 조회 없음) — `/owned-media-metrics tiktok`, "틱톡 오가닉 지표 뭐 있어" |
+| `mix-upload` | 믹스 업로드 — 대행사 미디어 믹스 엑셀 → 월 예산·목표(믹스 행 하나 = 세그먼트 하나, `plan_monthly_target_import`로 승인 화면을 띄우고, 화면에서 확인해야 저장) — "<브랜드> 1월 믹스 업로드해줘" |
 | `skill-catalog` |  라이트하우스 스킬 목록(이름·명령어·설명·요청 예시)을 채팅에 표로 보여 준다 — "스킬 목록", "어떤 스킬 있어" |
 
 자세한 사용법은 [플러그인 README](plugins/laighthouse-analytics-prod/README.md)를 참고하세요.
