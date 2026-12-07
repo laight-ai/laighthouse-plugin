@@ -44,6 +44,7 @@ BUNDLES = {
     "app-guide": (),
     "owned-media-metrics": (),
     "mix-upload": (),
+    "ad-preview-links": (),
 }
 
 

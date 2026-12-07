@@ -1,0 +1,16 @@
+interface:
+  display_name: "광고 미리보기 링크"
+  short_description: "브랜드 광고의 Meta 공유 링크·Google Ads 미리보기 링크를 광고별 표로 보여 줍니다."
+  brand_color: "#3F8F73"
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "get_brand_list"
+      description: "정확한 브랜드명을 조회합니다."
+    - type: "mcp"
+      value: "get_ad_preview_links"
+      description: "광고별 Meta 공유 링크·Google Ads 미리보기 링크를 조회합니다."
