@@ -4,6 +4,7 @@
 SKILL.md와 `shared/assets/external_context/`)와, 날씨 스킬만 `get_ad_performance`를 함께 쓴다. 브랜드 이름이 거절되면 `get_brand_list`를 쓴다.
 예외로 `nextmonth-budget-planning` 스킬은 미디어믹스 계획 도구(`list_media_mix_metrics`·`start_media_mix_plan`·`list_media_mix_plans`·`get_media_mix_plan`·`propose_media_mix_claim`·`apply_media_mix_claim`·`remove_media_mix_claim`·`reset_media_mix_plan`·`set_media_mix_fill_remainder`·`get_media_mix_reward_curves`)를 쓴다 —
 규칙은 그 스킬의 SKILL.md에 있다. `media-mix-backtest-check` 스킬은 `list_media_mix_metrics`·`start_media_mix_plan`(늘 `backtest: true`)·`list_media_mix_plans`·`get_media_mix_plan` 과 `get_ad_performance` 를 쓴다.
+`midmonth-budget-adjustment` 스킬은 `list_media_mix_metrics`·`start_media_mix_plan`(늘 `as_of_date` 와 함께)·`list_media_mix_plans`·`get_media_mix_plan`, `get_ad_performance`·`get_target_progress_v2`(월 예산 · 목표) 를 쓴다.
 
 ## 1. `get_ad_performance` — 광고 성과 (유일한 성과 조회 도구)
 
