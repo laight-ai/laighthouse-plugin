@@ -1,0 +1,19 @@
+interface:
+  display_name: "캠페인 예산 방향"
+  short_description: "캠페인 하나의 예산을 늘릴지 줄일지 과거 실적으로 판단하고 다음 변경폭과 광고비–ROAS 산점도를 보여 줍니다."
+  brand_color: "#3F8F73"
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "get_campaign_budget_direction"
+      description: "캠페인 하나의 예산 방향·다음 변경폭·일별 광고비–ROAS를 조회합니다."
+    - type: "mcp"
+      value: "get_ad_performance"
+      description: "캠페인 이름을 정확히 찾을 때만 캠페인별 광고비를 조회합니다."
+    - type: "mcp"
+      value: "get_brand_list"
+      description: "브랜드명이 거절됐을 때 가장 비슷한 이름을 찾습니다."

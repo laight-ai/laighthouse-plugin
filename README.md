@@ -32,6 +32,7 @@ laighthouse-plugin/
             ├── owned-media-metrics/  #  매체별 오가닉 지표 목록(채팅 표)
             ├── mix-upload/        #  믹스 업로드(월 예산·목표 변경안 → 승인 화면)
             ├── ad-preview-links/  #  광고 미리보기 링크(채팅 표)
+            ├── campaign-budget-direction/  #  캠페인 예산 방향(HTML)
             └── skill-catalog/     #  스킬 목록
 ```
 
@@ -42,7 +43,7 @@ laighthouse-plugin/
 `scripts/bundle_skills.py`의 목록을 확인하고 `python3 scripts/bundle_skills.py`로 사본을 다시 만듭니다.
 사본이 어긋나면 `tests/test_skill_bundles.py`가 실패합니다.
 
-세 플러그인이 함께 쓰는 파일(외부 요인 킷과 스킬 4개, nextmonth-budget-planning, media-mix-backtest-check, app-guide, owned-media-metrics, mix-upload, ad-preview-links, 훅. owned-media-metrics·ad-preview-links는 analytics·agency만 가져옴)의 원본은
+세 플러그인이 함께 쓰는 파일(외부 요인 킷과 스킬 4개, nextmonth-budget-planning, media-mix-backtest-check, app-guide, owned-media-metrics, mix-upload, ad-preview-links, campaign-budget-direction, 훅. owned-media-metrics·ad-preview-links는 analytics·agency만 가져옴)의 원본은
 laighthouse-plugin-common 레포입니다. 어느 파일을 어느 태그로 가져오는지는 `common.json`에 적혀 있습니다. 공통 레포에서
 고치고 태그를 붙인 뒤 `common.json`의 `version`을 바꾸고 `python3 ../laighthouse-plugin-common/sync.py`로 가져온 뒤
 `python3 scripts/bundle_skills.py`를 실행합니다. 사본이 어긋나면 CI(`.github/workflows/common-check.yml`)가 실패합니다.
@@ -53,7 +54,7 @@ laighthouse-plugin-common 레포입니다. 어느 파일을 어느 태그로 가
 
 ### laighthouse-analytics-prod
 
-라이트하우스 MCP 연동 데이터로 외부 요인 분석·예산 계획·오가닉 지표 목록·믹스 업로드·광고 미리보기 링크·화면 사용 안내를 하는 플러그인입니다.
+라이트하우스 MCP 연동 데이터로 외부 요인 분석·예산 계획·오가닉 지표 목록·믹스 업로드·광고 미리보기 링크·캠페인 예산 방향·화면 사용 안내를 하는 플러그인입니다.
 
 | 스킬 | 설명 |
 |------|------|
@@ -67,6 +68,7 @@ laighthouse-plugin-common 레포입니다. 어느 파일을 어느 태그로 가
 | `owned-media-metrics` | 매체(TikTok·YouTube·Instagram·Facebook)별 수집 중인 오가닉 지표 목록 — 묶음 · 수집 방식 · 값 표를 채팅에 보여 준다(데이터 조회 없음) — `/owned-media-metrics tiktok`, "틱톡 오가닉 지표 뭐 있어" |
 | `mix-upload` | 믹스 업로드 — 대행사 미디어 믹스 엑셀 → 월 예산·목표(믹스 행 하나 = 세그먼트 하나, `plan_monthly_target_import`로 승인 화면을 띄우고, 화면에서 확인해야 저장) — "<브랜드> 1월 믹스 업로드해줘" |
 | `ad-preview-links` | 광고 미리보기 링크 — 브랜드 광고의 Meta 공유 링크·Google Ads 미리보기 링크를 광고별 표로 채팅에 보여 준다(`get_ad_preview_links`) — `/ad-preview-links <브랜드> 26년 7월`, "<브랜드> 구글 광고 미리보기" |
+| `campaign-budget-direction` | 캠페인 예산 방향(HTML) — 캠페인 하나의 과거 일별 실적으로 늘리는 쪽 · 줄이는 쪽 · 마진에 따라 다름 · 시험 제안 가운데 하나를 근거와 함께 알리고 다음 변경폭과 광고비–ROAS 산점도를 보여 준다(`get_campaign_budget_direction`) — "<브랜드> <캠페인> 예산 늘릴까 줄일까" |
 | `skill-catalog` |  라이트하우스 스킬 목록(이름·명령어·설명·요청 예시)을 채팅에 표로 보여 준다 — "스킬 목록", "어떤 스킬 있어" |
 
 자세한 사용법은 [플러그인 README](plugins/laighthouse-analytics-prod/README.md)를 참고하세요.
