@@ -13,7 +13,7 @@ dependencies:
       description: "캠페인 하나의 예산 방향·다음 변경폭·일별 광고비–ROAS를 조회합니다."
     - type: "mcp"
       value: "get_ad_performance"
-      description: "캠페인 이름을 정확히 찾을 때만 캠페인별 광고비를 조회합니다."
+      description: "캠페인 이름을 찾거나 대행 수수료율을 읽을 때 조회합니다."
     - type: "mcp"
       value: "get_brand_list"
       description: "브랜드명이 거절됐을 때 가장 비슷한 이름을 찾습니다."
