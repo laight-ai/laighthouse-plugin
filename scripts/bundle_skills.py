@@ -45,6 +45,7 @@ BUNDLES = {
     "owned-media-metrics": (),
     "mix-upload": (),
     "ad-preview-links": (),
+    "campaign-budget-direction": ("assets/saved_responses.py",),   # 저장 응답을 읽는다
 }
 
 

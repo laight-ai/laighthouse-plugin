@@ -17,6 +17,7 @@ Claude Code판 `plugins/laighthouse-analytics-prod`의 스킬을 ChatGPT(데스�
 | `owned-media-metrics` | 매체(TikTok·YouTube·Instagram·Facebook)별 수집 중인 오가닉 지표 목록을 채팅 표로 보여 준다(데이터 조회 없음) |
 | `mix-upload` | 믹스 업로드 — 미디어 믹스 엑셀을 읽어 월 예산·목표 변경안을 만들고, 승인 화면에서 확인해야 저장된다(승인 화면이 없는 환경에서는 저장하지 않는다) |
 | `ad-preview-links` | 광고 미리보기 링크 — 브랜드 광고의 Meta 공유 링크·Google Ads 미리보기 링크를 광고별 표로 채팅에 보여 준다 |
+| `campaign-budget-direction` | 캠페인 예산 방향 — 캠페인 하나의 예산을 늘리는 쪽 · 줄이는 쪽 · 마진에 따라 다름 · 시험 제안 가운데 하나로 알리고, 다음 변경폭과 광고비–ROAS 산점도 HTML을 만든다 |
 | `skill-catalog` | 라이트하우스 스킬 목록을 채팅에 표로 보여 준다 |
 
 훅: `get_ad_performance` 대용량 응답 캡처(`capture_ad_performance.py`), 응답 원본 저장(`save_responses.py`),
