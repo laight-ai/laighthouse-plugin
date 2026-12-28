@@ -1,5 +1,5 @@
 {
-  "version": "v6.6.2",
+  "version": "v6.7.0",
   "targets": [
     {
       "root": "plugins/laighthouse-analytics-prod",
@@ -27,6 +27,7 @@
     {
       "root": "laighthouse-analytics-gpt",
       "include": [
+        "assets",
         "hooks/save_responses.py",
         "hooks/capture_ad_performance.py",
         "hooks/ad_performance_domain.py",

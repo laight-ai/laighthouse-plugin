@@ -39,6 +39,7 @@ Claude Code판 `plugins/laighthouse-analytics-prod`의 스킬을 ChatGPT(데스�
 laighthouse-analytics-gpt/
 ├── .codex-plugin/plugin.json   # 플러그인 매니페스트 (skills/·hooks/ 경로 선언)
 ├── .mcp.json                   # laighthouse MCP 서버 (streamable-http)
+├── assets/                     # 플러그인 아이콘 — laighthouse-plugin-common 사본
 ├── agents-meta/<스킬>.yaml     # ChatGPT 스킬 메타 원본 → skills/<스킬>/agents/openai.yaml
 ├── hooks/                      # hooks.json + laighthouse-plugin-common 사본(capture_ad_performance·save_responses·ad_performance_domain)
 ├── skills/                     # sync_from_claude.py가 만드는 사본 — 직접 고치지 않는다
