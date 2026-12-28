@@ -48,3 +48,14 @@ def test_save_hook_stores_what_remaining_skills_read_in_both_editions():
                      "mcp__laighthouse__get_media_mix_plan", "mcp__laighthouse__list_promotions",
                      "mcp__laighthouse__get_media_mix_reward_curves"):
             assert any(re.search(m, tool) for m in matchers), (hooks_json, tool)
+
+
+def test_gpt_plugin_icons_exist():
+    # 경로가 틀리면 오류 없이 ChatGPT 기본 아이콘이 보인다
+    gpt = os.path.join(ROOT, "laighthouse-analytics-gpt")
+    with open(os.path.join(gpt, ".codex-plugin", "plugin.json"), encoding="utf-8") as f:
+        interface = json.load(f)["interface"]
+    for key in ("logo", "composerIcon"):
+        assert interface[key].startswith("./"), key
+        with open(os.path.join(gpt, interface[key]), "rb") as f:
+            assert f.read(8) == b"\x89PNG\r\n\x1a\n", key
